@@ -1,0 +1,12 @@
+
+<ul>
+  <li>Заголовок: {{ post.title }}</li>
+  <li>Место: {% if post.location and post.location.is_published %}{{ post.location.name }}{% else %}Планета Земля{% endif %}</li>
+  <li>Дата: {{ post.pub_date }}</li>
+  <li>
+    Категория:
+    <a href="{% url 'blog:category_posts' post.category.slug %}">
+      {{ post.category.title }}
+    </a>
+  </li>
+</ul>
